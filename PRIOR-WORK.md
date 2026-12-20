@@ -8,7 +8,7 @@ The plane ant carries phases modulo the length of a mixed cyclic word. For an od
 
 A vertex of the projected graph is the phases in a finite window together with absolute position and heading, admitting a compatible full-board completion. A link is witnessed by an ordinary ant step from one such board. The theorem gives connectivity of the undirected graph for any fixed window. Equivalently, every function of that window and pose invariant under all such links is constant within the sector. The completion can vary with the link. The statement allows infinite marked boards.
 
-Definitions occur in [I55Model.lean](I55Model.lean) and [I55AntModel.lean](I55AntModel.lean). The formal proof is developed in [I55Main.lean](I55Main.lean) and [I55Ant.lean](I55Ant.lean), with the excursion result `no_endless` in [I55Run.lean](I55Run.lean).
+Definitions occur in [I55Model.lean](I55Model.lean). The formal proof is developed in [I55Main.lean](I55Main.lean) and [I55Ant.lean](I55Ant.lean), with the excursion result `no_endless` in [I55Run.lean](I55Run.lean).
 
 ## Claim-level comparisons
 

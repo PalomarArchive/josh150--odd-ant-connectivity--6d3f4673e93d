@@ -173,7 +173,7 @@
     "notes": "AI reviews of the written argument and independent Codex statement review. No independent human mathematical review. Literature coverage remains incomplete because the 1993 primary text was unavailable. Counts exclude five intentional Challenge placeholders."
   },
   "fidelity": {
-    "divergences": "The formalization uses plane completions directly to define possible views. The written parity characterization of possible views and its original layer schedule are outside the formal claims. Lean uses a different layer argument. Internally const_finite permits arbitrary charge fields; the public connectivity statements retain finite odd source sets. Challenge and Solution import the same trusted definitions from I55Model and I55AntModel; those modules import no solution proofs. Good was relocated unchanged to I55Model for that interface."
+    "divergences": "The formalization uses plane completions directly to define possible views. The written parity characterization of possible views and its original layer schedule are outside the formal claims. Lean uses a different layer argument. Internally const_finite permits arbitrary charge fields; the public connectivity statements retain finite odd source sets. Challenge contains the identical declaration prefix of I55Model, using only the pinned Mathlib imports, so the verifier can compile it directly. The physical ant definitions were relocated unchanged into I55Model; I55AntModel reexports it. The proof bodies and public statements are preserved."
   },
   "alignment": {
     "statements": [

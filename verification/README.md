@@ -1,33 +1,23 @@
 # Verification evidence
 
-The corrected formal input snapshot is `ecdbe8371fad0f521d38aef169ce033a30bcb93a`. The temporary Git snapshot contains the thirteen Lean files, Comparator configuration, Lake files and toolchain pin. All those inputs match this candidate.
+The corrected formal input snapshot is `e8c749e5580458117fc61a4e5a3b2edf4e8a033d`. All seventeen formal inputs, including the thirteen Lean files, configuration, Lake files and toolchain pin, match its committed bytes. This interface supersedes the earlier formal snapshot `ecdbe8371fad0f521d38aef169ce033a30bcb93a`.
+
+## Canonical Challenge
+
+The [hosted preflight of 6c19a62](https://github.com/josh150/odd-ant-connectivity/actions/runs/50683986770) failed in Palomar's canonical Challenge compilation because `I55AntModel` was a candidate-local import. The corrected Challenge is self-contained with pinned Mathlib imports. Its declaration prefix is identical to I55Model; the proof development imports those declarations from I55Model via the original module interface. The public statements and solution proof bodies are unchanged.
+
+[Canonical Challenge log](canonical-challenge.log) records the direct dependency-only Lean build to a verifier-style alias, the five expected placeholder warnings, and the source-dependency check. Run `./scripts/check-challenge.sh` after fetching pinned dependencies. The script verifies package revisions, excludes candidate-built modules from `LEAN_PATH`, and checks all Lean-reported source dependencies against the pinned closure and Lean core. The complete Mathlib manifest closure was compared with the pinned Mathlib checkout.
 
 ## Fresh host verification
 
-[Host replay](host-replay.log) records the successful clean build using the pinned dependency cache, all five axiom reports plus the RLL example, `leanchecker` replay of all twelve solution and example modules, and a standalone Challenge build with its five expected proof-hole warnings. Two unused-tactic linter warnings in I55Layer are harmless. A first host kernel attempt encountered a file read I/O error, and a complete clean retry succeeded.
-
-A supplementary replay on the initial interface checked 2,400 model states against a separate Python model, charge conservation along 133 random runs, and all eighteen finite-window class checks. The interface correction relocated the model definitions byte-for-byte and left the proof bodies intact. These checks provide additional evidence for the definitions.
+[Host replay](host-replay.log) records the successful clean build of all solution and example modules, all five target axiom reports, the RLL example and Lean kernel replay. The two unused-tactic linter warnings in I55Layer are harmless. The separately compiled Challenge has five intentional placeholders.
 
 ## Sandboxed Comparator
 
-[Comparator log](comparator.log) records the complete successful local Linux aarch64 run with Bubblewrap 0.12.0 and Lean 4.37.0, using `lake comparator --config comparator.json --paranoid`. All five declarations exported from both Challenge and Solution, and all six kernels accepted the solution: Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default. The log checker confirmed the snapshot, toolchain, targets and six verdicts. All seventeen formal input files in the final candidate were compared byte-for-byte against the tested commit. The separate packaging files were prepared after the formal input snapshot.
+[Comparator log](comparator.log) records the successful local Linux aarch64 run with Bubblewrap 0.12.0 and Lean 4.37.0. The isolated VM used the official cache for the pinned Mathlib dependencies and ran `lake comparator --config comparator.json --paranoid`. Both modules exported all five declarations. All six kernels accepted the solution (Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default). The local log checker confirmed the snapshot, targets, toolchain and six verdicts. Local verification does not establish hosted acceptance. A new hosted preflight is required for the corrected revision.
 
-The first Comparator attempt, recorded below, failed at constant comparison. The corrected complete run passed on 20 December 2026. Hosted preflight and registry acceptance remain pending.
+## Local package checks and historical evidence
 
-## Local package checks
+[Registered-package audit](metadata.log) compares the package against registered ant-clock and four-move-ranking releases. The official PalomarSubmission metadata and source checks were repeated for the corrected interface. MIT and the qualified AI-provenance notice match the registered reference packages. The manual preflight workflow uses the pinned official verifier and full execution mode.
 
-[Registered-package audit](metadata.log) compares this package with the registered ant-clock and four-move-ranking releases and records both official verifier revisions. The qualified AI rights notice and MIT terms have been authorized for this project.
-
-The cached PalomarSubmission verifier at caa497978142027688f3644be6a876fc0a797180 accepts formalization.yaml. All thirteen Lean files meet its module-header and line-limit source requirements. Its conventional-root-license check finds exactly one regular LICENSE. Metadata theorem alignment and permitted axioms match comparator.json.
-
-The manual preflight workflow has only the workflow_dispatch trigger and contents-read permissions. The official reusable-workflow revision and pipeline_commit both equal caa497978142027688f3644be6a876fc0a797180. Its argument names and required fields match that revision's workflow_call contract. It supplies the full mode, palomar-standard-v1 profile, comparator configuration path and responsible-author-or-maintainer declaration. The workflow was checked locally against the cached official source.
-
-The MIT License and qualified NOTICE are authorized by the responsible maintainer and match the two registered Wander packages byte-for-byte. Ruby license classification and hosted preflight remain pending.
-
-## Interface correction
-
-The first Comparator attempt built Challenge and Solution, then rejected the independently duplicated Letter.turn declaration during constant comparison. The corrected package shares its trusted definitions through I55Model and I55AntModel. Those modules import no solution proofs. Good was relocated unchanged to I55Model. Proof bodies were preserved. The corrected formal interface has thirteen Lean source files, including ten proof/model modules, Challenge, Solution and Examples.
-
-## Historical source evidence
-
-The earlier source formalization used Lean 4.37.0 and Mathlib b19a33db. Its recorded checks include axiom reports for main results and critical lemmas, leanchecker on all nine original proof modules, an independent 2,400-state Python comparison and finite-window class counts in eighteen cases. That historical evidence applies to the source formalization. Candidate replay and Comparator results must name their own tested snapshot.
+The earlier shared-definition interface passed six local kernels, but the hosted preflight exposed a separate canonical compilation requirement. Its logs remain available in the repository history at `6c19a6226ab0196561856eb92e5bdd5e8159ec33`. Earlier source-model comparisons checked 2,400 individual states, charge along 133 random runs and eighteen finite-window class cases. The corrected interface relocates the model definitions intact and preserves the proof bodies. No hosted rerun or submission is recorded for this correction.

@@ -1,18 +1,15 @@
-Fresh host replay of formal input snapshot ecdbe8371fad0f521d38aef169ce033a30bcb93a
+Clean host replay of formal snapshot e8c749e5580458117fc61a4e5a3b2edf4e8a033d
 Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
-All source files compiled against pinned dependency cache in a temporary build.
-The first host kernel invocation encountered a transient file read I/O error.
-The complete clean retry below passed.
 
-545cc1323db88a311386392ec48fb2e58f42a970e01e4d0ce7e1e98a70f19368 Challenge.lean
+2a6d8040e6d642749a9ab96c8a95ff64fea137e59e15dd6862eb2bdcdff58da8 Challenge.lean
 73e485b16cdb51f578ad91789182c626af6845acdb40b9e8c2ae9ddf91be4319 Examples.lean
 0cccf1146990de6274f4fbb05cfadd91665eb7ef41abc4a694d4b4f34f0fc9a0 I55Ant.lean
-d11f61b3c363151895bfd8fe81853cc962a1d8f6894e72010543756cbf69fb76 I55AntModel.lean
+bb116b126b607f2b066f9d9ee562a0cf9e593c73e000b8d41887fd90815bfb1a I55AntModel.lean
 7fbf107c192484b4f98cac54377a71c3d3cf15d8c7497466397f6452275f7896 I55Board.lean
 2c4a3b9907439eff6dad789213da466269fad2e5b893e5ea25ccbd880e45d107 I55Layer.lean
 d9574e5ac42ee77d5d18b6773f06e2f00010be56998c7c6b3dd4146492a3c359 I55Lift.lean
 26c6fa9271900a3416f795af887c7388d3d0b749d15f52d4cdce5495915925e8 I55Main.lean
-585807b255d1ceab9c182a00ad864ad00ae1d988179935b9e95b67ac23e03fd6 I55Model.lean
+d1f5b9c9f2b1780ef8a0022bbe88959eb94c5b4abb22a7f20a8d0ec953cb0520 I55Model.lean
 563be67852c584b3b9b93b68cfa71509a8e502aad6515564aa1b6fd8c47fe449 I55Phase.lean
 e233fbe5ac120244d1d61e6ca1a903a68cdcb17c2b768b60983a6f60653b0b89 I55Run.lean
 b4d4a04a3eb3b896362f508baf4ecddfa1bfafb581f2ef9a88a5b231c0148951 I55Sym.lean
@@ -21,6 +18,14 @@ bce3063faf1d9f1f6341991242add5fb70588e01140a0afef5814c414fafac26 comparator.json
 f790607a76e3c49ba26aa2420f263b41730cd84cf8f613303319eacd9baeb1b9 lake-manifest.json
 88369cc5dbe154190d3df3ebfac0a746b29cc05973a26c4dbc1dd37f8ca9a0c0 lakefile.toml
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e lean-toolchain
+
+Canonical Challenge dependency-only compile
+Challenge.lean:220:8: warning: declaration uses `sorry`
+Challenge.lean:222:8: warning: declaration uses `sorry`
+Challenge.lean:224:8: warning: declaration uses `sorry`
+Challenge.lean:228:8: warning: declaration uses `sorry`
+Challenge.lean:231:8: warning: declaration uses `sorry`
+Canonical Challenge passed
 Build I55Model
 Build I55Phase
 Build I55Board
@@ -45,11 +50,4 @@ Build Solution
 'I55.exists_ant_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build Examples
 'rll_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel check passed for all twelve solution modules
-Standalone Challenge
-Challenge.lean:13:8: warning: declaration uses `sorry`
-Challenge.lean:15:8: warning: declaration uses `sorry`
-Challenge.lean:17:8: warning: declaration uses `sorry`
-Challenge.lean:21:8: warning: declaration uses `sorry`
-Challenge.lean:24:8: warning: declaration uses `sorry`
-Host replay passed.
+Clean proof build and kernel replay passed.

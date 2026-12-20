@@ -1,0 +1,10 @@
+Canonical Challenge reproduction for formal snapshot e8c749e5580458117fc61a4e5a3b2edf4e8a033d
+All manifest package revisions checked. Challenge compiled directly with only Lean core and pinned package library paths, to a verifier-style isolated alias.
+
+Challenge.lean:220:8: warning: declaration uses `sorry`
+Challenge.lean:222:8: warning: declaration uses `sorry`
+Challenge.lean:224:8: warning: declaration uses `sorry`
+Challenge.lean:228:8: warning: declaration uses `sorry`
+Challenge.lean:231:8: warning: declaration uses `sorry`
+Dependency-only canonical Challenge compiled; five intentional placeholders
+5 reported source dependencies belong to the pinned dependency closure or Lean core

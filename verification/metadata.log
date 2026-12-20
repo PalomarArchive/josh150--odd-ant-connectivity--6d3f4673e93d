@@ -29,3 +29,10 @@ The 17 formal inputs match checked snapshot ecdbe8371fad0f521d38aef169ce033a30bc
 The complete six-kernel Comparator acceptance is recorded in comparator.log.
 A dedicated prior-work comparison, reproducible metadata check, and Git settings
 were added as package-only changes after that formal snapshot.
+
+Correction after hosted run 50683986770, 20 December 2026:
+Both official verifier pins above accepted corrected metadata, all 13 Lean
+sources, LICENSE structure, theorem and axiom alignment. The 17 formal inputs
+match snapshot e8c749e5580458117fc61a4e5a3b2edf4e8a033d. The canonical
+Challenge dependency-only compile and source-import audit passed, then all
+six sandboxed Comparator kernels accepted the corrected solution.

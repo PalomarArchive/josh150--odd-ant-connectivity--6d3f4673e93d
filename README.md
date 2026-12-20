@@ -22,7 +22,7 @@ For example, RLL has one R and two Ls and uses the right side. Its phases 0, 1 a
 | `I55.exists_possible` | Every finite face-graph window has a compatible view |
 | `I55.exists_ant_possible` | Every finite grid-site window has a compatible view |
 
-[Challenge.lean](Challenge.lean) imports the shared trusted definitions and contains five intentional theorem placeholders. The shared definition modules import no solution proofs. [Solution.lean](Solution.lean) imports the proved declarations and prints their axiom reports. [comparator.json](comparator.json) exposes precisely these five targets. The trusted definitions occur in [I55Model.lean](I55Model.lean) and [I55AntModel.lean](I55AntModel.lean). Challenge and Solution use those same declarations.
+[Challenge.lean](Challenge.lean) is self-contained apart from its pinned Mathlib imports and contains five intentional theorem placeholders. Its model declarations are the identical source prefix of [I55Model.lean](I55Model.lean). [Solution.lean](Solution.lean) imports the proved declarations and prints their axiom reports. [comparator.json](comparator.json) exposes precisely these five targets. This interface supports Palomar’s direct compilation of the canonical Challenge in a dependency-only environment.
 
 The claims concern finite-window connectivity. Probability laws, their support, long-run frequencies, recurrence of a single trajectory and asymptotic displacement require additional results. The combinatorial criterion characterizing which views admit completions is outside the formal claims. Internally `const_finite` proves a stronger constancy result without a finite or odd restriction on its charge field. Public connectivity statements retain finite odd sources.
 
@@ -30,7 +30,7 @@ The claims concern finite-window connectivity. Probability laws, their support, 
 
 | Module | Role |
 | --- | --- |
-| I55Model | Plane states, charge, projections and generated links |
+| I55Model | Rotated and grid-site models, charges, projections and generated links |
 | I55Phase | Phase counts, mark bits and residue arithmetic |
 | I55Board | Exterior poses and invariant window properties |
 | I55Run | Escape from finite windows and repeated excursions |
@@ -38,7 +38,7 @@ The claims concern finite-window connectivity. Probability laws, their support, 
 | I55Lift | Transport between layers, entries and shifts |
 | I55Sym | Two symmetry families, generation and triangle induction |
 | I55Main | Finite-window theorem for the rotated board |
-| I55AntModel | Trusted grid-site model, charge, projected links and statement |
+| I55AntModel | Reexports I55Model for the existing proof import interface |
 | I55Ant | Grid-site conjugacy, reflection, coverage and existence |
 
 The formal proof transports an invariant property of full boards. Its layer argument uses a different schedule from the written proof. The written parity criterion for completions and that original schedule were bypassed during formalization.
@@ -50,14 +50,17 @@ Lean is pinned to 4.37.0. Mathlib is pinned to b19a33db3379b26e9dd8e640ee93c4f05
 ```sh
 shasum -a 256 -c SHA256SUMS
 lake exe cache get
+./scripts/check-challenge.sh
 ./replay.sh
 ```
 
 Replay builds Challenge, Solution and Examples, prints and checks the five exposed axiom reports, scans the proof files for proof holes and unchecked execution primitives, and replays all ten proof modules with leanchecker. Only `propext`, `Classical.choice` and `Quot.sound` are permitted for the exposed results. The Challenge placeholders intentionally produce five warnings.
 
+The [canonical Challenge check](verification/canonical-challenge.log) invokes Lean directly with the pinned dependency paths and audits the reported source imports, without candidate-built modules on the search path.
+
 The sandboxed Comparator command, when available in the environment, is `lake comparator --config comparator.json --paranoid`. The Palomar verifier supplies Comparator and its kernel suite. A local `lake build` alone does not install Comparator.
 
-[Verification evidence](verification/README.md) records a successful fresh host build and kernel replay, and the corrected sandboxed Comparator run in which all six kernels accepted all five targets. The tested formal input snapshot is `ecdbe8371fad0f521d38aef169ce033a30bcb93a`. Hosted acceptance remains a later registry action.
+[Verification evidence](verification/README.md) records a successful fresh host build and kernel replay, and the corrected sandboxed Comparator run in which all six kernels accepted all five targets. The tested formal input snapshot is `e8c749e5580458117fc61a4e5a3b2edf4e8a033d`. Hosted acceptance remains a later registry action.
 
 [The manual preflight workflow](.github/workflows/palomar-preflight.yml) calls the official PalomarSubmission reusable workflow pinned to caa497978142027688f3644be6a876fc0a797180. It accepts an optional full commit SHA, generates a request ID, passes the same pipeline pin and the full execution mode, and declares the operator as a responsible author or maintainer. Its sole trigger is workflow_dispatch and its permissions are limited to reading repository contents. Dispatch requires an authorized maintainer action.
 

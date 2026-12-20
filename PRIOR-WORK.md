@@ -1,0 +1,37 @@
+# Earlier work and scope of the connectivity theorem
+
+This comparison was prepared on 20 December 2026 for the five formal claims in [README.md](README.md). Priority and first formalization remain unresolved. The conserved face labels are earlier mathematics.
+
+## The result and its scope
+
+The plane ant carries phases modulo the length of a mixed cyclic word. For an odd length, exactly one letter has a positive even count. Choose the corresponding side of the ant and one checkerboard color of faces. At each face the charge is the parity of the marked corners plus the indicator that the face is tracked by the ant. A fixed finite odd source set determines the charge sector.
+
+A vertex of the projected graph is the phases in a finite window together with absolute position and heading, admitting a compatible full-board completion. A link is witnessed by an ordinary ant step from one such board. The theorem gives connectivity of the undirected graph for any fixed window. Equivalently, every function of that window and pose invariant under all such links is constant within the sector. The completion can vary with the link. The statement allows infinite marked boards.
+
+Definitions occur in [I55Model.lean](I55Model.lean) and [I55AntModel.lean](I55AntModel.lean). The formal proof is developed in [I55Main.lean](I55Main.lean) and [I55Ant.lean](I55Ant.lean), with the excursion result `no_endless` in [I55Run.lean](I55Run.lean).
+
+## Claim-level comparisons
+
+| Work and reading coverage | Overlap and scope |
+| --- | --- |
+| Hao Ke, [Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants](https://doi.org/10.5281/zenodo.23844710), §§2–3 and 6, pp. 2–4 and 6–7. Entire held eight-page text read. | Lemma 2.1 forces additivity for separated observables. Theorem 6.1 and the counterpart of (17) for left-turn counts classify the compact separated invariants and give exactly the face charges used here. The classification assumes separation into field and pose terms and invariance on all states. The present connectivity theorem treats arbitrary joint functions within one charge sector. |
+| [Slow ants and the Ising model](https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85), `docs/derivation.md`, “The gate walk” and “One parity”, steps 1–2. Derivation read fully in earlier review. | The conserved half-open-gate parity gives the same odd-boundary condition on the plane. This supplies the charge-sector background. |
+| Bunimovich and Troubetzkoy, [Topological dynamics of flipping Lorentz lattice gas models](https://doi.org/10.1007/BF01048051), J. Stat. Phys. 72 (1993), 297–307. Publisher abstract read; full proof unavailable. | The abstract reports transitivity and mixing of a one-particle flipping-mirror model subject to a first integral. Transitivity on the same charge fiber in the same absolute frame would imply the projected connectivity conclusion. The model, sector and possible extension to mixed odd-length words still need comparison with the full text. |
+| Salo and Törmä, [A physically universal Turing machine](https://arxiv.org/abs/2003.10328), §§1 and 12.3.1 read. | Section 1 attributes a two-color moving-tape result to the 1993 work. Section 12.3.1 addresses physical transformation in an absolute frame. That question concerns a single prepared exterior and trajectory. |
+| Gajardo, [A symbolic projection of Langton’s Ant](https://dmtcs.episciences.org/2312), 2003, §§2–3, 6 Table 1. Text read in full, figures via captions. | Lemma 1 gives two arc-move components for even degree. Table 1 reports transitivity and mixing of the turn-sequence subshift on the square lattice. Turn traces omit absolute locations and unvisited phases. |
+| Gale, Propp, Sutherland and Troubetzkoy, [Further Travels with My Ant](https://arxiv.org/abs/math/9501233), 1995, §§2–4. Full text read. | Classical cyclic rule and checkerboard heading classes. The recurrence lemmas in §4 concern even runs, hence an even-length word. |
+| Gajardo, Lutfalla and Rao, [Ants on the highway](https://arxiv.org/abs/2409.10124), 2024, §2. Full text read. | Gives the extremal-corner proof of escape from finite regions for all mixed words. The present `no_endless` extends the argument to special pose jumps preserving window phases for the repeated-excursion proof. |
+| McNamara, [Invariant mining, stage 2](https://timclicks.github.io/turmite-autoresearch/experiments/2026-10-invariant-mining-snf/), October 2026. Methods and relevant notebook results read; computation not replayed. | Restricted additive color sums weighted by periodic site classes with position, heading and time terms. Its limitations expressly leave non-additive families untested. |
+| Boykett, Kari and Salo, [Finite generating sets for reversible gate sets under general conservation laws](https://arxiv.org/abs/1611.01523), §§3–4 and Lemmas 1–5 read in part. | Controlled permutations and generation on connected components inspired the layer induction. The ant excursions and their actions on charge-constrained boards require their own proof. |
+
+## Exact charge comparison
+
+For an odd number of R instructions and a positive even number of L instructions, let L(c) count the L instructions strictly preceding phase c. Ke's left-turn-count generator immediately after (17), evaluated in the group Z/2 with coefficient 1, is the sum of L(c) over the four corners of a right-tracked face plus its tracked-pose indicator, modulo two. After adjusting the coordinate direction and face naming conventions, this is exactly `AntCharge` for the right side. Evenness ensures the mark wraps consistently through phase zero. Interchanging R and L gives the reflected case.
+
+Ke’s Theorem 6.1 implies that each globally invariant separated field-plus-pose function with finite field support is constant on the charge sector. Its resulting finite formula also extends from finite-support boards to arbitrary boards because any prescribed finite phases can be matched on a finite-support board. The present theorem applies to arbitrary joint functions of the phases and pose, with invariance assumed within a charge sector. Ke's separability and all-state hypotheses therefore do not establish this broader conclusion by that argument.
+
+## Search and proof provenance
+
+The review consulted the local literature collection, citations, earlier finite-window research and public search results, including exact-title, DOI, author and repository searches for the 1993 paper and searches for multicolor ant transitivity and formalizations. The 1993 proof and the immediate 1992 antecedent remained unavailable. Gajardo's 2001 thesis and later paper on sofic one-head machines remain leads. A comprehensive citation-network and formalization census was outside the review. The related registered [separated-clocks proof](https://github.com/josh150/langton-separated-clocks/commit/806a0a70184d3d6ba757c52768dc4f0355b20c9b) addresses a different quantitative property of the same cyclic ant model.
+
+Josh Miller directed the project. Codex classified shell moves and the fixed-inner obstruction. Claude transported residue-shift symmetries between inner fields and proved the connectivity theorem. Codex reviewed its argument, and Claude formalized the result in Lean with a different layer argument. The proof and formal statement reviews were conducted by AI. See [formalization.yaml](formalization.yaml) for exact source credit and disclosed roles.

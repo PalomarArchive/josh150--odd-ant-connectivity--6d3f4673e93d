@@ -1,0 +1,31 @@
+Registered-package comparison, 20 December 2026
+Reference registration: langton-separated-clocks, PALOMAR-2026-12-19-000190 v1,
+  commit 806a0a70184d3d6ba757c52768dc4f0355b20c9b.
+Reference registration: four-move-rankings, PALOMAR-2026-12-19-000189 v1,
+  commit 1caf449431a4a75bd5a3b78aeed63fd30b1ffe8c.
+The reference packages' current local LICENSE, NOTICE, .gitattributes and
+.gitignore files are byte-identical to the corresponding files in this package.
+The registered revisions use formalization metadata v0.4, the standard three
+permitted axioms, pinned Lean and Lake dependencies, named Challenge and
+Solution modules, checksum manifests, and a manual full preflight workflow.
+The workflow structure matches both reference packages, except for the later
+full PalomarSubmission pipeline pin in this package.
+
+Cached official verifier revision 371b10270cd842146ac1d535cfa756092da526ff
+  Metadata loader: passed
+  Lean source requirements: 13 files passed
+  Conventional root license: LICENSE
+  Theorem/axiom alignment: passed
+Cached official verifier revision caa497978142027688f3644be6a876fc0a797180
+  Metadata loader: passed
+  Lean source requirements: 13 files passed
+  Conventional root license: LICENSE
+  Theorem/axiom alignment: passed
+  Reusable workflow input contract: passed
+Both official verifier versions were evaluated locally against the package.
+No independent Ruby Licensee classification or hosted preflight was run.
+
+The 17 formal inputs match checked snapshot ecdbe8371fad0f521d38aef169ce033a30bcb93a.
+The complete six-kernel Comparator acceptance is recorded in comparator.log.
+A dedicated prior-work comparison, reproducible metadata check, and Git settings
+were added as package-only changes after that formal snapshot.

@@ -4,7 +4,7 @@ This comparison was prepared on 20 December 2026 for the five formal claims in [
 
 ## The result and its scope
 
-The plane ant carries phases modulo the length of a mixed cyclic word. For an odd length, exactly one letter has a positive even count. Choose the corresponding side of the ant and one checkerboard color of faces. At each face the charge is the parity of the marked corners plus the indicator that the face is tracked by the ant. A fixed finite odd source set determines the charge sector.
+The plane ant carries phases modulo the length of a mixed cyclic word. For an odd length, exactly one letter has a positive even count. Choose the corresponding side of the ant and one checkerboard color of faces. At each face the charge is the parity of the marked corners plus the indicator that the face is tracked by the ant. A fixed finite odd source set of faces of that color determines the charge sector.
 
 A vertex of the projected graph is the phases in a finite window together with absolute position and heading, admitting a compatible full-board completion. A link is witnessed by an ordinary ant step from one such board. The theorem gives connectivity of the undirected graph for any fixed window. Equivalently, every function of that window and pose invariant under all such links is constant within the sector. The completion can vary with the link. The statement allows infinite marked boards.
 

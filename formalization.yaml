@@ -133,7 +133,7 @@
     }
   ],
   "status": {
-    "scope": "Fixed finite windows and absolute pose, plane completions, finite odd source sets, mixed odd-length cyclic rules. Ordinary ant theorem fixes a heading class through a tracked-face color and includes both classes and mirrors. Links are finite chains of projected steps in either direction with independently chosen plane completions at each link.",
+    "scope": "Fixed finite windows and absolute pose, plane completions, finite odd source sets, mixed odd-length cyclic rules. Grid-site source sets consist of faces of the tracked color, in both the connectivity and existence theorems. Ordinary ant theorem fixes a heading class through a tracked-face color and includes both classes and mirrors. Links are finite chains of projected steps in either direction with independently chosen plane completions at each link.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -210,7 +210,7 @@
         "lean": "I55.exists_ant_possible",
         "module": "Solution",
         "status": "proved",
-        "note": "Existence of compatible ordinary-ant views."
+        "note": "Existence of compatible ordinary-ant views for every finite source set of tracked-color faces."
       }
     ]
   },

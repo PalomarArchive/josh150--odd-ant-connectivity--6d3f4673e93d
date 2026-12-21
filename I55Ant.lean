@@ -312,10 +312,13 @@ theorem exists_possible [NeZero n] (g : Good w) (C : Finset Vertex) (W : Finset 
     ∃ z : WindowState n W, Possible w C W z := by
   obtain ⟨s, h, _⟩ := exists_charge w g C (0, 0) .N; exact ⟨_, s, h, rfl⟩
 
-/-- The same for the ant, on either side. -/
+set_option linter.unusedVariables false in
+/-- The same for the ant, on either side, for sources of the selected color. The hypothesis `hC`
+matches `ant_main`; the construction does not need it. -/
 theorem exists_ant_possible [NeZero n] (side : Side) (hp : 0 < count w side.even n)
     (he : Even (count w side.even n)) (ho : Odd (count w side.odd n)) (o : ℤ × ℤ)
-    (C W : Finset (ℤ × ℤ)) : ∃ z : AntWindow n W, AntPossible w side o C W z := by
+    (C W : Finset (ℤ × ℤ)) (hC : ∀ f ∈ C, SameColor o f) :
+    ∃ z : AntWindow n W, AntPossible w side o C W z := by
   have R : ∀ (v : ZMod n → Letter) (g : Good v) (o : ℤ × ℤ) (C : Finset (ℤ × ℤ)),
       ∃ s, AntCharge v .right o C s := by
     intro v g o C

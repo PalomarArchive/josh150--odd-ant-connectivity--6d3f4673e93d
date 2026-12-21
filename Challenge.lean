@@ -177,7 +177,8 @@ def markedCorners (side : Side) (s : Ant n) : ℤ × ℤ → ℕ := fun (a, b) =
 def SameColor (f g : ℤ × ℤ) : Prop := (f.1 + f.2) % 2 = (g.1 + g.2) % 2
 
 /-- The charge equation for the faces with the color of `o`. Choosing the color fixes the heading
-class. The source set `C` is a finite set of such faces. -/
+class. Only faces of the color of `o` are constrained, so elements of `C` of the other color are
+ignored. The theorems therefore require every element of the source set `C` to have that color. -/
 def AntCharge (side : Side) (o : ℤ × ℤ) (C : Finset (ℤ × ℤ)) (s : Ant n) : Prop :=
   SameColor o (tracked side s.site s.heading) ∧ ∀ f, SameColor o f →
     (f ∈ C ↔ Xor (Odd (markedCorners w side s f)) (f = tracked side s.site s.heading))
@@ -227,8 +228,10 @@ theorem covers (hn : Odd n) (hL : 0 < count w .L n) (hR : 0 < count w .R n) :
 /-- Possible states exist on every finite face-graph window. -/
 theorem exists_possible [NeZero n] (g : Good w) (C : Finset Vertex) (W : Finset Edge) :
     ∃ z : WindowState n W, Possible w C W z := by sorry
-/-- Possible states exist on every finite grid-site window. -/
+/-- Possible states exist on every finite grid-site window, for every finite source set of faces
+of the selected color. -/
 theorem exists_ant_possible [NeZero n] (side : Side) (hp : 0 < count w side.even n)
     (he : Even (count w side.even n)) (ho : Odd (count w side.odd n)) (o : ℤ × ℤ)
-    (C W : Finset (ℤ × ℤ)) : ∃ z : AntWindow n W, AntPossible w side o C W z := by sorry
+    (C W : Finset (ℤ × ℤ)) (hC : ∀ f ∈ C, SameColor o f) :
+    ∃ z : AntWindow n W, AntPossible w side o C W z := by sorry
 end I55

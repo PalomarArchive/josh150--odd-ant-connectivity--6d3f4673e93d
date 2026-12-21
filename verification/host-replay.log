@@ -1,15 +1,15 @@
-Clean host replay of formal snapshot e8c749e5580458117fc61a4e5a3b2edf4e8a033d
-Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Host replay of the same-color revision of exists_ant_possible
+Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a (prebuilt pinned dependencies; all project modules built fresh)
 
-2a6d8040e6d642749a9ab96c8a95ff64fea137e59e15dd6862eb2bdcdff58da8 Challenge.lean
+d2d8f9901b6de8410227de09f9367dc44a3744b5c29b3c42d8db1bd6d2b63abc Challenge.lean
 73e485b16cdb51f578ad91789182c626af6845acdb40b9e8c2ae9ddf91be4319 Examples.lean
-0cccf1146990de6274f4fbb05cfadd91665eb7ef41abc4a694d4b4f34f0fc9a0 I55Ant.lean
+f059b75e5fd31d6ef18d144de1506d2adf8f7d84c4ee6f553f3fdb66153b35de I55Ant.lean
 bb116b126b607f2b066f9d9ee562a0cf9e593c73e000b8d41887fd90815bfb1a I55AntModel.lean
 7fbf107c192484b4f98cac54377a71c3d3cf15d8c7497466397f6452275f7896 I55Board.lean
 2c4a3b9907439eff6dad789213da466269fad2e5b893e5ea25ccbd880e45d107 I55Layer.lean
 d9574e5ac42ee77d5d18b6773f06e2f00010be56998c7c6b3dd4146492a3c359 I55Lift.lean
 26c6fa9271900a3416f795af887c7388d3d0b749d15f52d4cdce5495915925e8 I55Main.lean
-d1f5b9c9f2b1780ef8a0022bbe88959eb94c5b4abb22a7f20a8d0ec953cb0520 I55Model.lean
+a516443bf26a9a127530cee6aee21c10a24d8349c482f58bd260ccf339f99010 I55Model.lean
 563be67852c584b3b9b93b68cfa71509a8e502aad6515564aa1b6fd8c47fe449 I55Phase.lean
 e233fbe5ac120244d1d61e6ca1a903a68cdcb17c2b768b60983a6f60653b0b89 I55Run.lean
 b4d4a04a3eb3b896362f508baf4ecddfa1bfafb581f2ef9a88a5b231c0148951 I55Sym.lean
@@ -19,35 +19,38 @@ f790607a76e3c49ba26aa2420f263b41730cd84cf8f613303319eacd9baeb1b9 lake-manifest.j
 88369cc5dbe154190d3df3ebfac0a746b29cc05973a26c4dbc1dd37f8ca9a0c0 lakefile.toml
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e lean-toolchain
 
-Canonical Challenge dependency-only compile
-Challenge.lean:220:8: warning: declaration uses `sorry`
-Challenge.lean:222:8: warning: declaration uses `sorry`
-Challenge.lean:224:8: warning: declaration uses `sorry`
-Challenge.lean:228:8: warning: declaration uses `sorry`
-Challenge.lean:231:8: warning: declaration uses `sorry`
-Canonical Challenge passed
-Build I55Model
-Build I55Phase
-Build I55Board
-Build I55Run
-Build I55Layer
-I55Layer.lean:96:19: warning: Unused tactic linter: `try` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-I55Layer.lean:103:19: warning: Unused tactic linter: `try` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Build I55Lift
-Build I55Sym
-Build I55Main
-Build I55AntModel
-Build I55Ant
-Build Solution
+⚠ [6681/6709] Built Challenge (5.8s)
+warning: Challenge.lean:221:8: declaration uses `sorry`
+warning: Challenge.lean:223:8: declaration uses `sorry`
+warning: Challenge.lean:225:8: declaration uses `sorry`
+warning: Challenge.lean:229:8: declaration uses `sorry`
+warning: Challenge.lean:233:8: declaration uses `sorry`
+✔ [6684/6709] Built I55Model (5.7s)
+✔ [6686/6709] Built I55AntModel (1.4s)
+✔ [6688/6709] Built I55Phase (1.7s)
+✔ [6690/6709] Built I55Run (1.8s)
+✔ [6692/6709] Built I55Board (3.7s)
+⚠ [6694/6709] Built I55Layer (2.9s)
+warning: I55Layer.lean:96:19: Unused tactic linter: `try` can be removed.
+warning: I55Layer.lean:103:19: Unused tactic linter: `try` can be removed.
+✔ [6696/6709] Built I55Lift (2.8s)
+✔ [6698/6709] Built I55Sym (2.4s)
+✔ [6700/6709] Built I55Main (1.4s)
+✔ [6702/6709] Built I55Ant (2.1s)
+ℹ [6704/6709] Built Solution (1.3s)
+info: Solution.lean:7:0: 'I55.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:8:0: 'I55.ant_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:9:0: 'I55.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:10:0: 'I55.exists_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:11:0: 'I55.exists_ant_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6707/6709] Built Examples (1.4s)
+info: Examples.lean:12:0: 'rll_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6709 jobs).
 'I55.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'I55.ant_main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'I55.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'I55.exists_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'I55.exists_ant_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build Examples
-'rll_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+All five axiom reports and proof-source checks passed
+Lean kernel replay (leanchecker) of I55Model I55Phase I55Board I55Run I55Layer I55Lift I55Sym I55Main I55AntModel I55Ant passed.
 Clean proof build and kernel replay passed.

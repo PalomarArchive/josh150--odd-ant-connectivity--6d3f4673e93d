@@ -177,7 +177,8 @@ def markedCorners (side : Side) (s : Ant n) : ℤ × ℤ → ℕ := fun (a, b) =
 def SameColor (f g : ℤ × ℤ) : Prop := (f.1 + f.2) % 2 = (g.1 + g.2) % 2
 
 /-- The charge equation for the faces with the color of `o`. Choosing the color fixes the heading
-class. The source set `C` is a finite set of such faces. -/
+class. Only faces of the color of `o` are constrained, so elements of `C` of the other color are
+ignored. The theorems therefore require every element of the source set `C` to have that color. -/
 def AntCharge (side : Side) (o : ℤ × ℤ) (C : Finset (ℤ × ℤ)) (s : Ant n) : Prop :=
   SameColor o (tracked side s.site s.heading) ∧ ∀ f, SameColor o f →
     (f ∈ C ↔ Xor (Odd (markedCorners w side s f)) (f = tracked side s.site s.heading))
